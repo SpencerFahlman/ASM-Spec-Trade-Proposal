@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/tokens/base.css">
+  <link rel="stylesheet" href="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/styles.css">
+  <script src="_ds/creative-sold-separately-design-system-c2605b9f-74e9-4c65-9528-d1973caf7703/_ds_bundle.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #161616; }
+    @keyframes css-bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(7px); } }
+    @keyframes css-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    image-slot { display: block; width: 100%; height: 100%; }
+    @media (max-width: 760px) {
+      header nav a[href^="#s"] { display: none !important; }
+      #hdr-label { display: none !important; }
+      #s03b-grid > div { grid-column: span 12 !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+  </style>
+</helmet>
+
+<div style="background: var(--css-black); color: var(--css-paper); font-family: var(--font-body);">
+
+  <!-- ================= HEADER ================= -->
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px clamp(20px,4vw,48px); background: {{ headerBg }}; backdrop-filter: {{ headerBlur }}; border-bottom: 1px solid {{ headerLine }}; transition: background .3s ease-out, border-color .3s ease-out;">
+    <div style="display: flex; align-items: baseline; gap: 9px;">
+      <span style="font-family: var(--font-formula); font-weight: 800; font-size: 21px; letter-spacing: 0.02em; color: var(--css-paper);">CSS</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; color: var(--css-orange);">&reg;</span>
+      <span id="hdr-label" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(253,250,237,.6); margin-left: 10px;">[ Trade proposal &mdash; ASM ]</span>
+    </div>
+    <nav style="display: flex; gap: clamp(14px,2vw,28px); align-items: center;">
+      <a href="#s01" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: rgba(253,250,237,.75);" style-hover="color: var(--css-orange);">01 Opening</a>
+      <a href="#s03" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: rgba(253,250,237,.75);" style-hover="color: var(--css-orange);">03 Proof</a>
+      <a href="#s06" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: rgba(253,250,237,.75);" style-hover="color: var(--css-orange);">06 The trade</a>
+      <a href="{{ mailto }}" style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--css-paper); border: 1px solid var(--css-paper); border-radius: 999px; padding: 9px 18px; transition: background .18s ease-out, color .18s ease-out;" style-hover="background: var(--css-paper); color: var(--css-ink);">Contact &#8594;</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO / REEL ================= -->
+  <section data-screen-label="Hero — Reel" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--css-black);">
+    <div style="position: absolute; inset: 0; z-index: 0;">
+      <video ref="{{ videoRef }}" src="{{ videoSrc }}" poster="uploads/IMG_5854.jpeg" autoPlay muted loop playsInline onError="{{ onVideoError }}" style="width: 100%; height: 100%; object-fit: cover; filter: contrast(1.04) brightness(.92);"></video>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,22,22,.55) 0%, rgba(22,22,22,0) 30%, rgba(22,22,22,.12) 58%, rgba(22,22,22,.82) 100%); pointer-events: none;"></div>
+    </div>
+
+    <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; padding: 84px clamp(20px,4vw,48px) 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(253,250,237,.72);">
+      <span>[ Trade proposal &mdash; 001 ]</span>
+      <span>For: Ashun Sound Machines</span>
+    </div>
+
+    <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 clamp(20px,4vw,48px) clamp(30px,4.5vw,52px);">
+      <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 16px;">
+        <span style="width: 9px; height: 9px; border-radius: 999px; background: var(--css-orange);"></span>
+        <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--css-paper);">Spencer Fahlman &mdash; demo reel, running now</span>
+      </div>
+      <h1 style="margin: 0; font-family: var(--font-formula); font-weight: 800; font-size: clamp(44px,7.4vw,120px); line-height: 0.88; letter-spacing: -0.02em; text-transform: uppercase; color: var(--css-paper);">Creative<br>Sold <span style="color: var(--css-orange);">Separately</span></h1>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-top: 24px;">
+        <p style="margin: 0; max-width: 480px; font-family: var(--font-serif); font-size: clamp(15px,1.4vw,18px); line-height: 1.5; color: rgba(253,250,237,.88);">A proposal for Ashun Sound Machines &mdash; one Leviasynth, in trade for the kind of film it deserves.</p>
+        <div style="display: flex; gap: 12px;">
+          <button onClick="{{ toggleMute }}" style="display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--css-paper); background: transparent; color: var(--css-paper); transition: background .18s ease-out, color .18s ease-out;" style-hover="background: var(--css-paper); color: var(--css-ink);" style-active="transform: translateY(1px);">{{ muteLabel }}</button>
+          <a href="https://www.dropbox.com/scl/fi/b5i9ziyj6jlhc45vaxsjk/Spencer-Fahlman-Demo-Reel.mp4?rlkey=umrj6on4m568otu4luco4p423&amp;st=u8yxw0gx&amp;dl=0" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1px solid transparent; background: var(--css-orange); color: var(--css-paper); transition: background .18s ease-out;" style-hover="background: var(--accent-press);">Open reel &#8599;</a>
+        </div>
+      </div>
+      <sc-if value="{{ videoFellBack }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 14px 0 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.5);">[ Reel stream unavailable here &mdash; placeholder footage. Use &ldquo;Open reel&rdquo; above. ]</p>
+      </sc-if>
+    </div>
+    <div style="position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); font-family: var(--font-mono); font-size: 17px; color: rgba(253,250,237,.55); animation: css-bob 2.4s ease-in-out infinite;">&#8595;</div>
+  </section>
+
+  <!-- ================= 01 OPENING ================= -->
+  <section id="s01" data-screen-label="01 Opening" style="background: var(--css-paper); color: var(--css-ink); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">01</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-steel);">Opening</span>
+      <span style="flex: 1; height: 1px; background: var(--line);"></span>
+    </div>
+    <h2 data-reveal="1" style="margin: clamp(28px,4vw,48px) 0 0; max-width: 1040px; font-family: var(--font-formula); font-weight: 800; font-size: clamp(38px,5.6vw,84px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-ink);">We&rsquo;d like to trade <span style="color: var(--css-orange);">craft</span> for <span style="color: var(--css-orange);">craft</span>.</h2>
+    <div data-reveal="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(24px,4vw,56px); max-width: 1040px; margin-top: clamp(26px,3.5vw,44px);">
+      <p style="margin: 0; font-family: var(--font-serif); font-size: clamp(16px,1.5vw,19px); line-height: 1.6; color: var(--css-ink-soft); text-align: justify;">Creative Sold Separately is a production studio built on film, light, and sound. We&rsquo;ve spent the last several years building brand worlds for Bang &amp; Olufsen &mdash; the kind of client that does not tolerate imprecision. This is a proposal to put that same standard of work behind the Leviasynth, in exchange for one.</p>
+      <p style="margin: 0; font-family: var(--font-serif); font-size: clamp(16px,1.5vw,19px); line-height: 1.6; color: var(--css-ink-soft); text-align: justify;">No invoice. No retainer. A direct trade: creative output for an instrument we intend to use, publicly, in our own work.</p>
+    </div>
+    <p data-reveal="1" style="margin: clamp(30px,4vw,52px) 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-clay);">[ No invoice &middot; No retainer &middot; A direct trade ]</p>
+  </section>
+
+  <!-- ================= 02 WHO'S ASKING ================= -->
+  <section id="s02" data-screen-label="02 Who's asking" style="background: var(--css-ink); color: var(--css-paper); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">02</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Who&rsquo;s asking</span>
+      <span style="flex: 1; height: 1px; background: var(--line-on-dark);"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(28px,5vw,72px); align-items: start; margin-top: clamp(30px,4vw,52px);">
+      <div data-reveal="1">
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px,4.6vw,68px); line-height: 1.02; letter-spacing: 0.01em; color: var(--css-paper);">Spencer Fahlman</h2>
+        <p style="margin: 8px 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--css-khaki);">Founder &mdash; Creative Sold Separately</p>
+        <p style="margin: 26px 0 0; max-width: 520px; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: rgba(253,250,237,.86); text-align: justify;">Trained as a cinematographer. Working now across film, motion, brand design, and &mdash; relevant here &mdash; music production. Small enough to control quality on every frame. Established enough to have shipped work that&rsquo;s been recognized industry-wide.</p>
+        <div style="margin-top: 34px; border-top: 1px solid var(--line-on-dark);">
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line-on-dark);">
+            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">A</span>
+            <span style="font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: rgba(253,250,237,.85);">Founder-led creative practice &mdash; direction, camera, edit</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line-on-dark);">
+            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">B</span>
+            <span style="font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: rgba(253,250,237,.85);">Journalism-trained partner &mdash; brand &amp; account strategy</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line-on-dark);">
+            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">C</span>
+            <span style="font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: rgba(253,250,237,.85);">UX/UI partner &mdash; web builds</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line-on-dark);">
+            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">D</span>
+            <span style="font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: rgba(253,250,237,.85);">Licensing lead &mdash; usage &amp; rights</span>
+          </div>
+        </div>
+      </div>
+      <div data-reveal="1" style="position: relative;">
+        <div style="width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--line-on-dark);"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="portrait-spencer" shape="rect" placeholder="Drop a portrait / on-set still" style="width: 100%; height: 100%;" hint-size="100%,100%"></x-import></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <x-import component-from-global-scope="CreativeSoldSeparatelyDesignSystem_c2605b.Marquee" variant="accent" speed="{{ 26 }}" separator="&#10035;" hint-size="100%,52px">Film&nbsp;&nbsp;&middot;&nbsp;&nbsp;Light&nbsp;&nbsp;&middot;&nbsp;&nbsp;Sound&nbsp;&nbsp;&middot;&nbsp;&nbsp;Craft for craft&nbsp;&nbsp;&middot;&nbsp;&nbsp;Sold separately</x-import>
+
+  <!-- ================= 03 PROOF ================= -->
+  <section id="s03" data-screen-label="03 Proof — Brightmark" style="background: var(--css-paper); color: var(--css-ink); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">03</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-steel);">Proof &mdash; Brightmark</span>
+      <span style="flex: 1; height: 1px; background: var(--line);"></span>
+    </div>
+    <h2 data-reveal="1" style="margin: clamp(28px,4vw,48px) 0 0; max-width: 900px; font-family: var(--font-formula); font-weight: 800; font-size: clamp(34px,4.8vw,72px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-ink);">Nominated on Awwwards.</h2>
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 12px; margin-top: clamp(30px,4vw,52px);">
+      <img src="uploads/IMG_5858.jpeg" alt="Brightmark Plastics Renewal — cover page mockup" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line);">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Plastics Renewal &mdash; cover ]</span>
+        <a href="https://www.brightmark.com/plastics-renewal/how-it-works" target="_blank" rel="noopener" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--css-ink);" style-hover="color: var(--css-orange);">brightmark.com/plastics-renewal &#8599;</a>
+      </div>
+    </div>
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 12px; margin-top: clamp(20px,3vw,36px);">
+      <video src="https://www.dropbox.com/scl/fi/ht0fro4ha7g6bgod3mp2b/Video-Jul-02-2026-11-34-11-PM.mp4?rlkey=n5hgdi5u5bf58pwiixs8qcjq7&amp;st=0d4h2k91&amp;raw=1" autoPlay muted loop playsInline style="display: block; width: 100%; border: 1px solid var(--line);"></video>
+      <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ The page in motion &mdash; loop ]</span>
+    </div>
+    <div data-reveal="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px,3vw,36px); margin-top: clamp(20px,3vw,36px); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <img src="uploads/IMG_5856.png" alt="Plastics Renewal — desktop navigation" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Navigation &mdash; web ]</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <img src="uploads/IMG_5857.png" alt="Plastics Renewal — mobile navigation" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); background: var(--css-sand);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Navigation &mdash; mobile ]</span>
+      </div>
+    </div>
+    <p data-reveal="1" style="margin: clamp(28px,3.5vw,44px) 0 0; max-width: 760px; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: var(--css-ink-soft); text-align: justify;">The brief was to make an industrial process legible without dumbing it down &mdash; the same discipline that would go into building something for an instrument built around 140+ algorithms and eight oscillators per voice. Complexity made clear is the work we do.</p>
+  </section>
+
+  <!-- ================= 03B B&O SUMMIT ================= -->
+  <section id="s03b" data-screen-label="03B Proof — B&O Summit" style="background: var(--css-ink); color: var(--css-paper); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">03<span style="font-size: 0.5em;">B</span></span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Proof &mdash; Bang &amp; Olufsen</span>
+      <span style="flex: 1; height: 1px; background: var(--line-on-dark);"></span>
+    </div>
+    <div data-reveal="1" style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-top: clamp(28px,4vw,48px);">
+      <h2 style="margin: 0; max-width: 720px; font-family: var(--font-formula); font-weight: 800; font-size: clamp(32px,4.4vw,66px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-paper);">14,000 feet up.</h2>
+      <p style="margin: 0; max-width: 420px; font-family: var(--font-serif); font-size: clamp(15px,1.35vw,17px); line-height: 1.6; color: rgba(253,250,237,.86);">Lifestyle content for the Beosound Explore &mdash; the most rugged product in the B&amp;O lineup &mdash; shot on a 14,000-foot summit.</p>
+    </div>
+    <div id="s03b-grid" data-reveal="1" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(10px,1.4vw,18px); margin-top: clamp(28px,4vw,48px);">
+      <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 9px;">
+        <img src="uploads/X1004249.jpeg" alt="Climbing the ridge above the valley" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.55);">[ The ascent ]</span>
+      </div>
+      <div style="grid-column: span 8; display: flex; flex-direction: column; gap: 9px;">
+        <img src="uploads/X1004359.jpeg" alt="Reaching the summit marker" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.55);">[ The summit ]</span>
+      </div>
+      <div style="grid-column: span 3; display: flex; flex-direction: column; gap: 9px;">
+        <img src="uploads/X1004510.jpeg" alt="Beosound Explore clipped to the pack" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.55);">[ On the pack ]</span>
+      </div>
+      <div style="grid-column: span 6; display: flex; flex-direction: column; gap: 9px;">
+        <img src="uploads/X1004297.jpeg" alt="Beosound Explore in summit ice" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.55);">[ Beosound Explore &mdash; in the ice ]</span>
+      </div>
+      <div style="grid-column: span 3; display: flex; flex-direction: column; gap: 9px;">
+        <img src="uploads/X1004420.jpeg" alt="The last stretch of trail" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.55);">[ The last stretch ]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03C ACTIVATIONS ================= -->
+  <section id="s03c" ref="{{ carSecRef }}" data-screen-label="03C Activations" style="position: relative; height: 240vh; background: var(--css-bone); color: var(--css-ink);">
+    <div style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px,3.5vh,40px); overflow: hidden; padding: clamp(70px,10vh,110px) 0 clamp(20px,4vh,36px) clamp(20px,4vw,48px);">
+      <div style="padding-right: clamp(20px,4vw,48px);">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(32px,3.6vw,54px); line-height: 1; color: var(--css-orange);">03<span style="font-size: 0.5em;">C</span></span>
+          <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-steel);">Proof &mdash; Artist activations</span>
+          <span style="flex: 1; height: 1px; background: var(--line);"></span>
+        </div>
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: clamp(18px,3vh,32px);">
+          <h2 style="margin: 0; max-width: 640px; font-family: var(--font-formula); font-weight: 800; font-size: clamp(28px,3.8vw,56px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-ink);">In artists&rsquo; hands.</h2>
+          <p style="margin: 0; max-width: 400px; font-family: var(--font-serif); font-size: clamp(14px,1.3vw,16px); line-height: 1.55; color: var(--css-ink-soft);">Activations that put our clients&rsquo; products with the people who use them. Featured: Bang &amp; Olufsen and Todo Bien Mezcal.</p>
+        </div>
+      </div>
+      <div style="overflow: hidden;">
+        <div ref="{{ carTrackRef }}" style="display: flex; align-items: stretch; gap: clamp(12px,1.8vw,22px); will-change: transform;">
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004734.jpeg" alt="Artist unboxing Beoplay H100 headphones" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Beoplay H100 ]</span>
+          </div>
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004725.jpeg" alt="Artists opening Bang &amp; Olufsen boxes backstage" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Backstage &mdash; B&amp;O ]</span>
+          </div>
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004949.jpeg" alt="Todo Bien Mezcal, hand-labelled bottle" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Todo Bien Mezcal ]</span>
+          </div>
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004779.jpeg" alt="Kaytranada wearing the Beoplay H100" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Kaytranada &mdash; Beoplay H100 ]</span>
+          </div>
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004804.jpeg" alt="Kaytranada with the CSS team, Todo Bien in hand" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Kaytranada &mdash; Todo Bien ]</span>
+          </div>
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004729.jpeg" alt="Artist unwrapping a delivery backstage" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ On the road ]</span>
+          </div>
+          <div style="flex: none; display: flex; flex-direction: column; gap: 9px;">
+            <img src="uploads/X1004733.jpeg" alt="Silhouettes on stage against a wall of screens" style="display: block; height: min(44vh, 460px); width: auto; border: 1px solid var(--line);">
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-clay);">[ Same night &mdash; on stage ]</span>
+          </div>
+        </div>
+      </div>
+      <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--css-clay);">[ Keep scrolling &mdash; the rail follows ]</span>
+    </div>
+  </section>
+
+  <!-- ================= 04 CONTENT OPPORTUNITY ================= -->
+  <section id="s04" data-screen-label="04 Content opportunity" style="background: var(--css-black); color: var(--css-paper); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">04</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">The content opportunity</span>
+      <span style="flex: 1; height: 1px; background: var(--line-on-dark);"></span>
+    </div>
+    <h2 data-reveal="1" style="margin: clamp(28px,4vw,48px) 0 0; max-width: 980px; font-family: var(--font-formula); font-weight: 800; font-size: clamp(34px,4.8vw,72px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-paper);">We already own<br>the tools this needs.</h2>
+    <div data-reveal="1" style="margin-top: clamp(30px,4vw,52px); border-top: 1px solid var(--line-on-dark);">
+      <div style="display: grid; grid-template-columns: 52px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">01</span>
+        <span style="font-family: var(--font-formula); font-weight: 700; font-size: clamp(18px,2.2vw,28px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--css-paper);">ARRI Alexa Mini LF</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--css-khaki);">Large format &middot; cinema</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 52px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">02</span>
+        <span style="font-family: var(--font-formula); font-weight: 700; font-size: clamp(18px,2.2vw,28px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--css-paper);">RED V-Raptor [XL] 8K VV</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--css-khaki);">8K &middot; full frame</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 52px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">03</span>
+        <span style="font-family: var(--font-formula); font-weight: 700; font-size: clamp(18px,2.2vw,28px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--css-paper);">Full lighting &amp; grip</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--css-khaki);">Owned &middot; insured</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 52px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-on-dark);">
+        <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--css-orange);">04</span>
+        <span style="font-family: var(--font-formula); font-weight: 700; font-size: clamp(18px,2.2vw,28px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--css-paper);">Sound, edit &amp; colour</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--css-khaki);">Finished in-house</span>
+      </div>
+    </div>
+    <div data-reveal="1" style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-top: clamp(28px,3.5vw,44px);">
+      <p style="margin: 0; max-width: 640px; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: rgba(253,250,237,.86); text-align: justify;">This isn&rsquo;t a proposal contingent on future investment. The package exists, is insured, and is in active rotation on the B&amp;O account today. Any content produced is shot on the same tier of equipment used for a global consumer electronics brand &mdash; not a bedroom-studio favour.</p>
+      <div style="text-align: right;">
+        <div style="font-family: var(--font-formula); font-weight: 800; font-size: clamp(40px,5vw,76px); line-height: 1; letter-spacing: -0.02em; color: var(--css-orange);">&pound;250,000</div>
+        <div style="margin-top: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--css-khaki);">Production package &middot; in rotation</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 MUSIC ANGLE ================= -->
+  <section id="s05" data-screen-label="05 The music angle" style="background: var(--css-paper); color: var(--css-ink); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">05</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-steel);">The music angle</span>
+      <span style="flex: 1; height: 1px; background: var(--line);"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(28px,5vw,72px); align-items: center; margin-top: clamp(30px,4vw,52px);">
+      <div data-reveal="1" style="position: relative;">
+        <img src="uploads/IMG_5853.png" alt="Hands on the Leviasynth mod matrix touchscreen" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line);">
+        <span style="position: absolute; left: 0; bottom: -26px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--css-clay);">[ Leviasynth &mdash; mod matrix ]</span>
+      </div>
+      <div data-reveal="1">
+        <h2 style="margin: 0; font-family: var(--font-formula); font-weight: 800; font-size: clamp(30px,4vw,58px); line-height: 0.94; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-ink);">Sound content from someone who makes sound.</h2>
+        <p style="margin: 24px 0 0; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: var(--css-ink-soft); text-align: justify;">Spencer produces music. That&rsquo;s not a side note &mdash; it&rsquo;s the reason this trade makes sense in both directions. A synthesizer is not best represented by someone filming a product from the outside. It&rsquo;s best represented by someone who can sit down, patch it, and make something with it.</p>
+        <p style="margin: 18px 0 0; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: var(--css-ink-soft); text-align: justify;">That opens a content lane most gear brands don&rsquo;t have access to: original scored pieces built around the Leviasynth&rsquo;s actual sound. Demonstration as composition, not demonstration as tutorial.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px;">
+          <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--css-ink);">The analog filter</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--css-ink);">Algorithmic morphing</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--css-ink);">Binaural voice pairing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 THE PROPOSAL ================= -->
+  <section id="s06" data-screen-label="06 The proposal" style="background: var(--css-orange); color: var(--css-paper); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-paper);">06</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(253,250,237,.85);">The proposal</span>
+      <span style="flex: 1; height: 1px; background: rgba(253,250,237,.35);"></span>
+    </div>
+    <h2 data-reveal="1" style="margin: clamp(28px,4vw,48px) 0 0; font-family: var(--font-formula); font-weight: 800; font-size: clamp(40px,6vw,92px); line-height: 0.9; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-paper);">The trade</h2>
+    <div data-reveal="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(253,250,237,.45); margin-top: clamp(30px,4vw,52px); border: 1px solid rgba(253,250,237,.45);">
+      <div style="padding: clamp(24px,3vw,40px); background: var(--css-orange); display: flex; flex-direction: column; gap: 22px;">
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(253,250,237,.85);">[ What we&rsquo;re asking ]</span>
+        <img src="uploads/IMG_5851.jpeg" alt="ASM Leviasynth" style="display: block; width: 100%; object-fit: contain; mix-blend-mode: multiply;">
+        <div>
+          <div style="font-family: var(--font-formula); font-weight: 800; font-size: clamp(24px,2.6vw,38px); line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: var(--css-paper);">One ASM Leviasynth</div>
+          <div style="margin-top: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(253,250,237,.85);">Keyboard &middot; 61-key Polytouch</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; background: var(--css-orange);">
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(253,250,237,.85); padding: clamp(24px,3vw,40px) clamp(24px,3vw,40px) 0;">[ What we&rsquo;re offering in return ]</span>
+        <div style="display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: baseline; padding: 22px clamp(24px,3vw,40px); border-bottom: 1px solid rgba(253,250,237,.3); margin-top: 16px;">
+          <span style="font-family: var(--font-serif); font-style: italic; font-size: 26px; color: rgba(253,250,237,.9);">i</span>
+          <p style="margin: 0; font-family: var(--font-body); font-size: clamp(15px,1.3vw,17px); line-height: 1.55; color: var(--css-paper);">One originally scored and produced piece of music built around the Leviasynth, filmed as a short film &mdash; cinematography, lighting, sound, edit, and colour finished in-house on the Alexa Mini LF / RED package.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: baseline; padding: 22px clamp(24px,3vw,40px); border-bottom: 1px solid rgba(253,250,237,.3);">
+          <span style="font-family: var(--font-serif); font-style: italic; font-size: 26px; color: rgba(253,250,237,.9);">ii</span>
+          <p style="margin: 0; font-family: var(--font-body); font-size: clamp(15px,1.3vw,17px); line-height: 1.55; color: var(--css-paper);">Full usage rights for ASM to the finished film for marketing, social, and web use.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: baseline; padding: 22px clamp(24px,3vw,40px); border-bottom: 1px solid rgba(253,250,237,.3);">
+          <span style="font-family: var(--font-serif); font-style: italic; font-size: 26px; color: rgba(253,250,237,.9);">iii</span>
+          <p style="margin: 0; font-family: var(--font-body); font-size: clamp(15px,1.3vw,17px); line-height: 1.55; color: var(--css-paper);">A behind-the-scenes cut suitable for artist-facing or dealer content.</p>
+        </div>
+        <sc-if value="{{ showOptionalPiece }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: baseline; padding: 22px clamp(24px,3vw,40px);">
+            <span style="font-family: var(--font-serif); font-style: italic; font-size: 26px; color: rgba(253,250,237,.9);">iv</span>
+            <p style="margin: 0; font-family: var(--font-body); font-size: clamp(15px,1.3vw,17px); line-height: 1.55; color: var(--css-paper);"><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-right: 10px; color: rgba(253,250,237,.8);">[ Optional ]</span>A second short-form piece scoped separately if the first lands well.</p>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    <p data-reveal="1" style="margin: clamp(24px,3vw,38px) 0 0; max-width: 640px; font-family: var(--font-serif); font-size: clamp(15px,1.35vw,17px); line-height: 1.6; color: rgba(253,250,237,.95);">This is scaled to the instrument, not inflated to look generous. One instrument, one considered piece of work, done properly.</p>
+  </section>
+
+  <!-- ================= 07 WHY NOW ================= -->
+  <section id="s07" data-screen-label="07 Why this, why now" style="position: relative; background: var(--css-black); color: var(--css-paper); padding: clamp(64px,9vw,132px) clamp(20px,4vw,48px); overflow: hidden;">
+    <img src="uploads/IMG_5854.jpeg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; filter: contrast(1.05);">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,22,22,.75) 0%, rgba(22,22,22,.35) 50%, rgba(22,22,22,.85) 100%);"></div>
+    <div style="position: relative; z-index: 2;">
+      <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">07</span>
+        <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Why this, why now</span>
+        <span style="flex: 1; height: 1px; background: var(--line-on-dark);"></span>
+      </div>
+      <p data-reveal="1" style="margin: clamp(30px,4vw,52px) 0 0; max-width: 1060px; font-family: var(--font-formula); font-weight: 700; font-size: clamp(24px,3.4vw,52px); line-height: 1.08; letter-spacing: -0.02em; text-transform: uppercase; color: var(--css-paper);">CSS is expanding past its first client. B&amp;O was never meant to be the only name in the portfolio &mdash; it&rsquo;s the standard the rest of the work gets held to.</p>
+      <p data-reveal="1" style="margin: clamp(24px,3vw,40px) 0 0; max-width: 680px; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: rgba(253,250,237,.88); text-align: justify;">A trade like this lets us build a piece of content that&rsquo;s genuinely ours: no client brief, no committee, just craft applied to an instrument worth the attention. ASM gets a film that looks like nothing else in the synth space. We get the tool and the work in one motion.</p>
+      <p data-reveal="1" style="margin: 18px 0 0; max-width: 680px; font-family: var(--font-serif); font-size: clamp(16px,1.4vw,18px); line-height: 1.6; color: rgba(253,250,237,.88); text-align: justify;">And to be direct about where we stand: CSS isn&rsquo;t a launched agency yet. Beyond Bang &amp; Olufsen, we&rsquo;re taking on spec clients to build the case-study portfolio &mdash; this is a spec pitch, offered openly, and held to the same standard as the paid work.</p>
+    </div>
+  </section>
+
+  <!-- ================= 08 CLOSE ================= -->
+  <section id="s08" data-screen-label="08 Close" style="background: var(--css-ink); color: var(--css-paper); padding: clamp(72px,10vw,148px) clamp(20px,4vw,48px) clamp(48px,6vw,80px);">
+    <div data-reveal="1" style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: clamp(40px,4.6vw,68px); line-height: 1; color: var(--css-orange);">08</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Close</span>
+      <span style="flex: 1; height: 1px; background: var(--line-on-dark);"></span>
+    </div>
+    <h2 data-reveal="1" style="margin: clamp(30px,4.5vw,56px) 0 0; max-width: 1100px; font-family: var(--font-formula); font-weight: 800; font-size: clamp(40px,6.6vw,104px); line-height: 0.88; letter-spacing: -0.025em; text-transform: uppercase; color: var(--css-paper);">Let&rsquo;s make something <span style="color: var(--css-orange);">worth the trade</span>.</h2>
+    <div data-reveal="1" style="display: flex; flex-wrap: wrap; gap: clamp(28px,5vw,80px); margin-top: clamp(36px,5vw,64px);">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Contact</span>
+        <a href="{{ mailto }}" style="font-family: var(--font-body); font-size: 15px; color: var(--css-paper); text-decoration: none;" style-hover="color: var(--css-orange);">Spencer Fahlman &mdash; {{ contactEmail }}</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Reel</span>
+        <a href="https://www.dropbox.com/scl/fi/b5i9ziyj6jlhc45vaxsjk/Spencer-Fahlman-Demo-Reel.mp4?rlkey=umrj6on4m568otu4luco4p423&amp;st=u8yxw0gx&amp;dl=0" target="_blank" rel="noopener" style="font-family: var(--font-body); font-size: 15px; color: var(--css-paper); text-decoration: none;" style-hover="color: var(--css-orange);">Spencer Fahlman &mdash; Demo Reel &#8599;</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--css-khaki);">Studio</span>
+        <span style="font-family: var(--font-body); font-size: 15px; color: rgba(253,250,237,.85);">Creative Sold Separately</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="background: var(--css-black); color: var(--css-paper);">
+    <div style="border-top: 1px solid var(--line-on-dark); border-bottom: 1px solid var(--line-on-dark);">
+      <x-import component-from-global-scope="CreativeSoldSeparatelyDesignSystem_c2605b.Marquee" variant="ink" speed="{{ 30 }}" separator="&#10035;" hint-size="100%,52px">Creative&nbsp;&nbsp;&middot;&nbsp;&nbsp;Sold&nbsp;&nbsp;&middot;&nbsp;&nbsp;Separately&nbsp;&nbsp;&mdash;&nbsp;&nbsp;Trade proposal 001 &mdash; Ashun Sound Machines</x-import>
+    </div>
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 20px clamp(20px,4vw,48px); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-on-dark-mut);">
+      <span>&copy; 2026 Creative Sold Separately</span>
+      <span>[ Craft for craft ]</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;contactEmail&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;spencer@nightsh1ft.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot; },
+  &quot;videoAutoplay&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Hero reel&quot; },
+  &quot;showOptionalPiece&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;The trade&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    scrolled: false,
+    muted: true,
+    videoSrc: "https://www.dropbox.com/scl/fi/b5i9ziyj6jlhc45vaxsjk/Spencer-Fahlman-Demo-Reel.mp4?rlkey=umrj6on4m568otu4luco4p423&st=u8yxw0gx&raw=1",
+    videoFellBack: false,
+  };
+
+  componentDidMount() {
+    this._video = null;
+    this._onScroll = () => {
+      const s = window.scrollY > 60;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+      const sec = this._carSec, track = this._carTrack;
+      if (sec && track) {
+        const rect = sec.getBoundingClientRect();
+        const total = Math.max(1, sec.offsetHeight - window.innerHeight);
+        const p = Math.min(1, Math.max(0, -rect.top / total));
+        const max = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+        track.style.transform = "translateX(" + (-p * max).toFixed(1) + "px)";
+      }
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+
+    // Scroll reveals — progressive enhancement (visible without JS)
+    setTimeout(() => {
+      const els = Array.from(document.querySelectorAll("[data-reveal]"));
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = "1";
+            e.target.style.transform = "none";
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.9) {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(26px)";
+          el.style.transition = "opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)";
+          io.observe(el);
+        }
+      });
+      this._io = io;
+    }, 150);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    if (this._io) this._io.disconnect();
+    if (this._vio) this._vio.disconnect();
+  }
+
+  renderVals() {
+    const scrolled = this.state.scrolled;
+    const autoplay = this.props.videoAutoplay ?? true;
+    const email = this.props.contactEmail ?? "spencer@nightsh1ft.com";
+    return {
+      headerBg: scrolled ? "rgba(22,22,22,0.86)" : "transparent",
+      headerBlur: scrolled ? "blur(12px)" : "none",
+      headerLine: scrolled ? "rgba(253,250,237,0.2)" : "transparent",
+      videoSrc: this.state.videoSrc,
+      videoFellBack: this.state.videoFellBack,
+      muted: this.state.muted,
+      muteLabel: this.state.muted ? "Sound on" : "Sound off",
+      showOptionalPiece: this.props.showOptionalPiece ?? true,
+      contactEmail: email,
+      mailto: "mailto:" + email + "?subject=Leviasynth%20trade%20%E2%80%94%20Creative%20Sold%20Separately",
+      carSecRef: (el) => { this._carSec = el; },
+      carTrackRef: (el) => { this._carTrack = el; },
+      videoRef: (el) => {
+        if (!el) return;
+        this._video = el;
+        el.muted = this.state.muted;
+        if (!this._vio && "IntersectionObserver" in window) {
+          this._vio = new IntersectionObserver(([e]) => {
+            if (!autoplay) { el.pause(); return; }
+            if (e.isIntersecting) { el.play().catch(() => {}); } else { el.pause(); }
+          }, { threshold: 0.2 });
+          this._vio.observe(el);
+        }
+        if (!autoplay) el.pause();
+      },
+      toggleMute: () => {
+        const m = !this.state.muted;
+        this.setState({ muted: m });
+        if (this._video) {
+          this._video.muted = m;
+          if (!m) this._video.play().catch(() => {});
+        }
+      },
+      onVideoError: () => {
+        if (!this.state.videoFellBack) {
+          this.setState({ videoFellBack: true, videoSrc: "assets/video/hero.mp4" });
+        }
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
